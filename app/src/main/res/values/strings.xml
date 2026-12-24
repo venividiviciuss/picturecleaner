@@ -3,20 +3,16 @@
     <string name="share_label">Move to trash (Picture Cleaner)</string>
 
     <string name="tab_search">Search</string>
-    <string name="tab_quarantine">Quarantine (%1$d)</string>
 
     <string name="progress_of">%1$s: %2$d of %3$d</string>
     <string name="progress_preparing">Preparing…</string>
     <string name="progress_checking">Checking</string>
     <string name="progress_reference">Camera sample photos</string>
-    <string name="progress_moving">Moving to quarantine</string>
     <string name="progress_restoring">Restoring</string>
     <string name="progress_deleting">Deleting</string>
     <string name="progress_preparing_delete">Preparing to delete</string>
 
     <string name="scan_folders">Folders: WhatsApp and WhatsApp Business (images, videos, GIFs), Viber, Telegram, ChatGPT</string>
-    <string name="scan_checked">Checked files: %1$d</string>
-    <string name="scan_kept">Kept after review: %1$d</string>
     <string name="scan_missing_embeddings">%1$d files need to be checked with the current model. Tap “Check files” to continue.</string>
     <string name="scan_failed_embeddings">%1$d files could not be checked. Check that they are available, then tap “Check files” to retry.</string>
     <string name="scan_button">Check files</string>
@@ -24,22 +20,15 @@
     <string name="scan_private_switch">Include locked chats</string>
     <string name="scan_sent_switch">Include media I sent on WhatsApp</string>
     <string name="scan_private_hint">Files from locked chats go to a hidden quarantine and never show up in the Gallery.</string>
-    <string name="model_untrained">The model is not trained yet: it learns from what you delete and restore.</string>
-    <string name="model_stats">Training: deleted %1$d, kept %2$d, camera samples %3$d. Trained model weight: %4$d%%</string>
+    <string name="model_untrained">The built-in filter is active. The app also learns from your decisions.</string>
+    <string name="model_stats">Learned from you: discarded %1$d, kept %2$d, camera samples %3$d. Weight of your decisions: %4$d%%</string>
     <string name="model_needs_more">(needs at least 10 of each)</string>
-    <string name="scan_threshold">Threshold: %1$.2f — the higher, the fewer real photos end up in quarantine</string>
-    <string name="scan_candidates">Candidates: %1$d (%2$s)</string>
-    <string name="scan_move_button">Move %1$d to quarantine</string>
-    <string name="scan_quarantine_hint">Quarantine is the Pictures/PictureCleaner album. Restore what you want to keep there and delete the rest at once.</string>
+    <string name="scan_threshold">Certainty needed to discard: %1$.2f. The higher it is, the more files become doubtful</string>
 
-    <string name="quarantine_header">%1$d files, %2$s</string>
-    <string name="quarantine_hint">Most doubtful first. Tap to mark for restoring, long press to view.</string>
-    <string name="quarantine_restore">Restore (%1$d)</string>
-    <string name="quarantine_delete_all">Delete all</string>
     <string name="preview_close">Close</string>
     <string name="preview_restore">Put back</string>
-    <string name="delete_title">Delete %1$d files?</string>
-    <string name="delete_text">This frees %1$s. Files are deleted permanently, without a recycle bin.</string>
+    <string name="delete_title">Delete %1$d files forever?</string>
+    <string name="delete_text">This frees %1$s. The files can no longer be recovered.</string>
     <string name="delete_confirm">Delete</string>
     <string name="cancel">Cancel</string>
 
@@ -67,4 +56,44 @@
     <string name="share_too_many">Share up to %1$d files at once</string>
     <string name="share_invalid">unsupported or unreadable: %1$d</string>
     <string name="share_excluded">skipped from locked chats/sent: %1$d</string>
+
+    <string name="tab_discard">To discard (%1$d)</string>
+    <string name="tab_doubtful">Doubtful (%1$d)</string>
+    <string name="tab_keep">To keep (%1$d)</string>
+    <string name="tab_trash">Trash (%1$d)</string>
+    <string name="progress_trashing">Moving to trash</string>
+    <string name="scan_result">Result</string>
+    <string name="scan_group_discard">To discard: %1$d (%2$s)</string>
+    <string name="scan_group_doubtful">Doubtful: %1$d (%2$s)</string>
+    <string name="scan_group_keep">To keep: %1$d (%2$s)</string>
+    <string name="scan_review_hint">Nothing has been moved. Review the three groups, then send “To discard” to the trash.</string>
+    <string name="documents_title">Treat documents as junk?</string>
+    <string name="documents_text">Bills, receipts, identity documents and chat screenshots will also end up in “To discard”.</string>
+    <string name="private_title">Include locked chats?</string>
+    <string name="private_text">Pictures from locked chats will be visible in this app to anyone who opens it.</string>
+    <string name="enable">Enable</string>
+    <string name="list_header">%1$d files, %2$s</string>
+    <string name="select_all">Select all</string>
+    <string name="select_none">Clear selection</string>
+    <string name="review_discard_hint">Least certain first. Tap to select what you want to keep, long press to view. Files are still in their folders.</string>
+    <string name="review_doubtful_hint">The app is not sure about these. Select them and choose where they go; long press to decide one by one.</string>
+    <string name="review_keep_hint">Most suspicious first. If you find junk, select it and move it to “To discard”.</string>
+    <string name="review_to_discard">Discard (%1$d)</string>
+    <string name="review_to_keep">Keep (%1$d)</string>
+    <string name="review_trash_all">Move %1$d to trash</string>
+    <string name="preview_discard">Discard</string>
+    <string name="preview_keep">Keep</string>
+    <string name="preview_previous">‹ Previous</string>
+    <string name="preview_next">Next ›</string>
+    <string name="preview_position">%1$d of %2$d</string>
+    <string name="trash_title">Move %1$d files to the trash?</string>
+    <string name="trash_text">You can restore them for 30 days. In WhatsApp chats these images will no longer open.</string>
+    <string name="trash_confirm">Move to trash</string>
+    <string name="trash_hint">Files stay here for 30 days and still take up space. Older ones are removed when you open the app.</string>
+    <string name="trash_restore">Restore (%1$d)</string>
+    <string name="trash_restore_all">Restore all</string>
+    <string name="trash_empty">Empty trash</string>
+    <string name="trash_undo_title">Restore all %1$d files?</string>
+    <string name="trash_undo_text">They go back to their folders and will be sorted again. The app does not learn from this.</string>
+    <string name="msg_trashed">Moved to trash: %1$d</string>
 </resources>

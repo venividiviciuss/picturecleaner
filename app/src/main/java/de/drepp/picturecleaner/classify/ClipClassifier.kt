@@ -121,6 +121,9 @@ class ClipClassifier(context: Context) : AutoCloseable {
     companion object {
         const val SIZE = 384
 
+        fun loadGreetingHead(context: Context): LogisticRegression =
+            GreetingHead.parse(context.assets.open(GreetingHead.ASSET).bufferedReader().use { it.readText() })
+
         fun loadScorer(context: Context): ClipScorer {
             val json = JSONObject(context.assets.open("clip_text.json").bufferedReader().use { it.readText() })
             val groupsJson = json.getJSONObject("groups")

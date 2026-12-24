@@ -34,8 +34,14 @@ interface ImageDao {
     @Query("SELECT * FROM images WHERE state = 'SCORED' AND embedding IS NOT NULL AND score >= 0 AND score >= :threshold")
     suspend fun candidates(threshold: Float): List<ImageEntry>
 
-    @Query("SELECT * FROM images WHERE state = 'QUARANTINED' ORDER BY score ASC")
-    fun observeQuarantined(): Flow<List<ImageEntry>>
+    @Query("SELECT id, originalPath, currentPath, sizeBytes, score, state FROM images")
+    fun observeRows(): Flow<List<ImageRow>>
+
+    @Query("SELECT * FROM images WHERE id = :id")
+    suspend fun findById(id: Long): ImageEntry?
+
+    @Query("SELECT * FROM images WHERE state = 'TRASHED'")
+    suspend fun trashed(): List<ImageEntry>
 
     @Query("SELECT * FROM images WHERE state = 'QUARANTINED'")
     suspend fun quarantined(): List<ImageEntry>

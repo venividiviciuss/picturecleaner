@@ -21,6 +21,7 @@ class Scoring private constructor(context: Context) {
     private val db = AppDatabase.get(context)
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
     private val scorer by lazy { ClipClassifier.loadScorer(context) }
+    private val pretrained by lazy { ClipClassifier.loadGreetingHead(context) }
     private val lock = Mutex()
 
     val personalWeight = MutableStateFlow(0f)
@@ -35,6 +36,7 @@ class Scoring private constructor(context: Context) {
             scorer,
             includeDocuments,
             all.toTrainingSamples(),
+            pretrained,
         )
             .also { personalWeight.value = it.personalWeight }
     }

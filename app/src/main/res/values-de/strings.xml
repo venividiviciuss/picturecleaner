@@ -3,20 +3,16 @@
     <string name="share_label">In den Müll (Bilder aufräumen)</string>
 
     <string name="tab_search">Suche</string>
-    <string name="tab_quarantine">Quarantäne (%1$d)</string>
 
     <string name="progress_of">%1$s: %2$d von %3$d</string>
     <string name="progress_preparing">Vorbereitung…</string>
     <string name="progress_checking">Prüfung</string>
     <string name="progress_reference">Beispielfotos der Kamera</string>
-    <string name="progress_moving">Verschieben in Quarantäne</string>
     <string name="progress_restoring">Wiederherstellen</string>
     <string name="progress_deleting">Löschen</string>
     <string name="progress_preparing_delete">Löschen wird vorbereitet</string>
 
     <string name="scan_folders">Ordner: WhatsApp und WhatsApp Business (Bilder, Videos, GIFs), Viber, Telegram, ChatGPT</string>
-    <string name="scan_checked">Geprüfte Dateien: %1$d</string>
-    <string name="scan_kept">Nach Durchsicht behalten: %1$d</string>
     <string name="scan_missing_embeddings">%1$d Dateien müssen mit dem aktuellen Modell geprüft werden. Tippe auf „Prüfen“, um fortzufahren.</string>
     <string name="scan_failed_embeddings">%1$d Dateien konnten nicht geprüft werden. Prüfe ihre Verfügbarkeit und tippe erneut auf „Prüfen“.</string>
     <string name="scan_button">Prüfen</string>
@@ -24,22 +20,15 @@
     <string name="scan_private_switch">Gesperrte Chats prüfen</string>
     <string name="scan_sent_switch">Von mir gesendete WhatsApp-Medien prüfen</string>
     <string name="scan_private_hint">Dateien aus gesperrten Chats landen in einer versteckten Quarantäne und erscheinen nie in der Galerie.</string>
-    <string name="model_untrained">Das Modell ist noch nicht trainiert: Es lernt aus dem, was du löschst und wiederherstellst.</string>
-    <string name="model_stats">Training: gelöscht %1$d, behalten %2$d, Kamerabeispiele %3$d. Gewicht des trainierten Modells: %4$d%%</string>
+    <string name="model_untrained">Der eingebaute Filter ist aktiv. Die App lernt auch aus deinen Entscheidungen.</string>
+    <string name="model_stats">Von dir gelernt: aussortiert %1$d, behalten %2$d, Kamerabeispiele %3$d. Gewicht deiner Entscheidungen: %4$d%%</string>
     <string name="model_needs_more">(mindestens je 10 nötig)</string>
-    <string name="scan_threshold">Schwelle: %1$.2f — je höher, desto weniger echte Fotos landen in der Quarantäne</string>
-    <string name="scan_candidates">Kandidaten: %1$d (%2$s)</string>
-    <string name="scan_move_button">In Quarantäne verschieben: %1$d</string>
-    <string name="scan_quarantine_hint">Die Quarantäne ist das Album Pictures/PictureCleaner. Dort kannst du Falsches zurückholen und den Rest auf einmal löschen.</string>
+    <string name="scan_threshold">Nötige Sicherheit zum Aussortieren: %1$.2f. Je höher, desto mehr Dateien gelten als unklar</string>
 
-    <string name="quarantine_header">Dateien: %1$d, %2$s</string>
-    <string name="quarantine_hint">Die zweifelhaftesten zuerst. Tippen markiert zum Wiederherstellen, langes Drücken zeigt die Datei.</string>
-    <string name="quarantine_restore">Wiederherstellen (%1$d)</string>
-    <string name="quarantine_delete_all">Alle löschen</string>
     <string name="preview_close">Schließen</string>
     <string name="preview_restore">Zurücklegen</string>
-    <string name="delete_title">Dateien löschen: %1$d?</string>
-    <string name="delete_text">Es werden %1$s frei. Die Dateien werden endgültig gelöscht, ohne Papierkorb.</string>
+    <string name="delete_title">%1$d Dateien endgültig löschen?</string>
+    <string name="delete_text">Es werden %1$s frei. Die Dateien lassen sich nicht wiederherstellen.</string>
     <string name="delete_confirm">Löschen</string>
     <string name="cancel">Abbrechen</string>
 
@@ -67,4 +56,44 @@
     <string name="share_too_many">Höchstens %1$d Dateien auf einmal teilen</string>
     <string name="share_invalid">nicht unterstützt oder nicht lesbar: %1$d</string>
     <string name="share_excluded">übersprungen aus gesperrten Chats/Gesendetem: %1$d</string>
+
+    <string name="tab_discard">Aussortieren (%1$d)</string>
+    <string name="tab_doubtful">Unklar (%1$d)</string>
+    <string name="tab_keep">Behalten (%1$d)</string>
+    <string name="tab_trash">Papierkorb (%1$d)</string>
+    <string name="progress_trashing">In den Papierkorb verschieben</string>
+    <string name="scan_result">Ergebnis</string>
+    <string name="scan_group_discard">Aussortieren: %1$d (%2$s)</string>
+    <string name="scan_group_doubtful">Unklar: %1$d (%2$s)</string>
+    <string name="scan_group_keep">Behalten: %1$d (%2$s)</string>
+    <string name="scan_review_hint">Es wurde nichts verschoben. Prüfe die drei Gruppen und verschiebe dann „Aussortieren“ in den Papierkorb.</string>
+    <string name="documents_title">Dokumente als Müll behandeln?</string>
+    <string name="documents_text">Auch Rechnungen, Belege, Ausweise und Chat-Screenshots landen dann unter „Aussortieren“.</string>
+    <string name="private_title">Gesperrte Chats einbeziehen?</string>
+    <string name="private_text">Bilder aus gesperrten Chats sind dann in dieser App für jeden sichtbar, der sie öffnet.</string>
+    <string name="enable">Aktivieren</string>
+    <string name="list_header">Dateien: %1$d, %2$s</string>
+    <string name="select_all">Alle auswählen</string>
+    <string name="select_none">Auswahl aufheben</string>
+    <string name="review_discard_hint">Die unsichersten zuerst. Tippe an, was du behalten willst; lange drücken zeigt die Datei. Die Dateien sind noch an ihrem Platz.</string>
+    <string name="review_doubtful_hint">Hier ist die App unsicher. Auswählen und zuordnen; lange drücken, um einzeln zu entscheiden.</string>
+    <string name="review_keep_hint">Die verdächtigsten zuerst. Findest du Müll, wähle ihn aus und verschiebe ihn nach „Aussortieren“.</string>
+    <string name="review_to_discard">Aussortieren (%1$d)</string>
+    <string name="review_to_keep">Behalten (%1$d)</string>
+    <string name="review_trash_all">%1$d in den Papierkorb</string>
+    <string name="preview_discard">Weg</string>
+    <string name="preview_keep">Behalten</string>
+    <string name="preview_previous">‹ Zurück</string>
+    <string name="preview_next">Weiter ›</string>
+    <string name="preview_position">%1$d von %2$d</string>
+    <string name="trash_title">%1$d Dateien in den Papierkorb verschieben?</string>
+    <string name="trash_text">Du kannst sie 30 Tage lang wiederherstellen. In WhatsApp-Chats lassen sich diese Bilder nicht mehr öffnen.</string>
+    <string name="trash_confirm">In den Papierkorb</string>
+    <string name="trash_hint">Dateien bleiben 30 Tage hier und belegen weiter Speicher. Ältere werden beim Öffnen der App gelöscht.</string>
+    <string name="trash_restore">Wiederherstellen (%1$d)</string>
+    <string name="trash_restore_all">Alle wiederherstellen</string>
+    <string name="trash_empty">Papierkorb leeren</string>
+    <string name="trash_undo_title">Alle %1$d Dateien wiederherstellen?</string>
+    <string name="trash_undo_text">Sie kehren in ihre Ordner zurück und werden neu einsortiert. Die App lernt daraus nichts.</string>
+    <string name="msg_trashed">In den Papierkorb verschoben: %1$d</string>
 </resources>

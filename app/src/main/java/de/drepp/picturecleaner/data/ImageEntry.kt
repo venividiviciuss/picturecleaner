@@ -5,7 +5,12 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-enum class ImageState { SCORED, QUARANTINED, KEPT }
+/**
+ * SCORED: only the classifier has judged the file. DISCARD and KEPT: the user decided,
+ * the file is still in its folder. QUARANTINED: moved to the quarantine album by "Share".
+ * TRASHED: in the 30-day trash.
+ */
+enum class ImageState { SCORED, DISCARD, QUARANTINED, KEPT, TRASHED }
 
 @Entity(tableName = "images", indices = [Index(value = ["originalPath"], unique = true)])
 data class ImageEntry(

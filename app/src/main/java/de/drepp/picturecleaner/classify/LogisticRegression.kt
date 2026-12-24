@@ -18,6 +18,8 @@ class LogisticRegression private constructor(private val weights: FloatArray, pr
     }
 
     companion object {
+        fun fromWeights(weights: FloatArray, bias: Float) = LogisticRegression(weights.copyOf(), bias)
+
         fun train(
             samples: List<FloatArray>,
             labels: List<Boolean>,

@@ -19,6 +19,7 @@ import de.drepp.picturecleaner.data.AppDatabase
 import de.drepp.picturecleaner.data.ImageEntry
 import de.drepp.picturecleaner.data.ImageState
 import de.drepp.picturecleaner.data.Label
+import de.drepp.picturecleaner.data.ReviewGroups
 import de.drepp.picturecleaner.files.Quarantine
 import de.drepp.picturecleaner.files.SourceScope
 import de.drepp.picturecleaner.files.Sources
@@ -28,6 +29,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -38,8 +41,6 @@ data class Progress(@StringRes val label: Int, val done: Int, val total: Int)
 
 data class ScanSummary(
     val scored: Int = 0,
-    val candidates: Int = 0,
-    val candidateBytes: Long = 0,
     val kept: Int = 0,
     val pendingEmbeddings: Int = 0,
     val failedEmbeddings: Int = 0,
@@ -65,10 +66,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val personalWeight = scoring.personalWeight
 
     val summary: StateFlow<ScanSummary> = combine(
-        dao.observeScored(), dao.observeKeptCount(), dao.observePendingEmbeddings(), dao.observeFailedEmbeddings(), threshold,
-    ) { scored, kept, pending, failed, t ->
-        val hits = scored.filter { it.score >= t }
-        ScanSummary(scored.size, hits.size, hits.sumOf { it.sizeBytes }, kept, pending, failed)
+        dao.observeScored(), dao.observeKeptCount(), dao.observePendingEmbeddings(), dao.observeFailedEmbeddings(),
+    ) { scored, kept, pending, failed ->
+        ScanSummary(scored.size, kept, pending, failed)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, ScanSummary())
 
     val modelInfo: StateFlow<ModelInfo> = combine(labels.observeCounts(), labels.observeReferenceCount(), personalWeight) { counts, reference, w ->
@@ -80,8 +80,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         )
     }.stateIn(viewModelScope, SharingStarted.Eagerly, ModelInfo())
 
-    val quarantined: StateFlow<List<ImageEntry>> =
-        dao.observeQuarantined().stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    val groups: StateFlow<ReviewGroups> = combine(dao.observeRows(), threshold) { rows, t -> ReviewGroups.of(rows, t) }
+        .flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, ReviewGroups())
 
     fun setThreshold(value: Float) {
         threshold.value = value
@@ -179,27 +180,63 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         message.value = str(R.string.msg_checked, total)
     }
 
-    fun moveCandidates() = runBusy {
-        val candidates = dao.candidates(threshold.value)
-        var failed = 0
-        candidates.forEachIndexed { i, entry ->
-            progress.value = Progress(R.string.progress_moving, i, candidates.size)
-            val source = File(entry.currentPath)
-            if (!source.exists()) {
-                dao.update(entry.copy(embedding = null, score = UNREADABLE))
-                failed++
-                return@forEachIndexed
+    /**
+     * Records the user's decision. Files stay in their folders and the other scores
+     * do not change, so the lists do not reshuffle during a review: the model learns
+     * at the next check or when the discarded files go to the trash.
+     */
+    fun decide(ids: Set<Long>, junk: Boolean) = viewModelScope.launch(Dispatchers.IO) {
+        scoring.exclusive {
+            var failed = 0
+            db.withTransaction {
+                for (id in ids) {
+                    val entry = dao.findById(id) ?: continue
+                    if (entry.state == ImageState.TRASHED) continue
+                    if (junk) {
+                        if (entry.state != ImageState.QUARANTINED) {
+                            dao.update(entry.copy(state = ImageState.DISCARD, pendingKeepDecision = false))
+                        }
+                    } else {
+                        val file = File(entry.currentPath)
+                        val place = if (entry.state == ImageState.QUARANTINED) quarantine.moveBack(file, entry.originalPath) else file
+                        if (place == null) {
+                            failed++
+                            continue
+                        }
+                        dao.update(entry.copy(
+                            currentPath = place.path,
+                            state = ImageState.KEPT,
+                            pendingKeepDecision = entry.embedding == null,
+                        ))
+                    }
+                    entry.embedding?.let { labels.upsert(listOf(Label.userDecision(entry.originalPath, it, junk))) }
+                }
             }
-            val moved = quarantine.moveIn(source)
-            if (moved == null) failed++
-            else dao.update(entry.copy(currentPath = moved.path, state = ImageState.QUARANTINED))
+            if (failed > 0) message.value = str(R.string.msg_failed, failed)
         }
-        message.value = str(R.string.msg_quarantined, candidates.size - failed) + if (failed > 0) ", " + str(R.string.msg_failed, failed) else ""
+    }
+
+    /** Puts the whole trash back and forgets the decisions: files are proposed again as after a check. */
+    fun undoTrash() = runBusy {
+        val entries = dao.trashed()
+        var restored = 0
+        entries.forEachIndexed { i, entry ->
+            progress.value = Progress(R.string.progress_restoring, i, entries.size)
+            val back = quarantine.moveBack(File(entry.currentPath), entry.originalPath) ?: return@forEachIndexed
+            db.withTransaction {
+                labels.delete(entry.originalPath)
+                dao.update(entry.copy(originalPath = back.path, currentPath = back.path, state = ImageState.SCORED))
+            }
+            restored++
+        }
+        selected.value = emptySet()
+        rescoreAll()
+        report(R.string.msg_restored, restored, entries.size - restored)
     }
 
     fun restoreSelected() = runBusy {
         val ids = selected.value
-        val entries = withEmbeddings(dao.quarantined().filter { it.id in ids })
+        val entries = withEmbeddings((dao.trashed() + dao.quarantined()).filter { it.id in ids })
         var restored = 0
         var pendingLearning = 0
         entries.forEachIndexed { i, entry ->
@@ -226,29 +263,49 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             (if (failed > 0) ", " + str(R.string.msg_failed, failed) else "")
     }
 
-    fun deleteAllQuarantined() = runBusy {
-        val entries = withEmbeddings(dao.quarantined())
+    /** Moves exactly the files the user saw and confirmed to the 30-day trash. */
+    fun trash(ids: Set<Long>) = runBusy {
+        val entries = withEmbeddings(ids.mapNotNull { dao.findById(it) }.filter { it.state != ImageState.TRASHED })
+        var moved = 0
+        entries.forEachIndexed { i, entry ->
+            progress.value = Progress(R.string.progress_trashing, i, entries.size)
+            if (entry.embedding == null) return@forEachIndexed
+            val source = File(entry.currentPath)
+            val target = (if (source.exists()) quarantine.moveToTrash(source) else null) ?: return@forEachIndexed
+            db.withTransaction {
+                dao.update(entry.copy(currentPath = target.path, state = ImageState.TRASHED))
+                labels.upsert(listOf(Label.userDecision(entry.originalPath, entry.embedding, junk = true)))
+            }
+            moved++
+        }
+        selected.value = emptySet()
+        rescoreAll()
+        report(R.string.msg_trashed, moved, entries.size - moved)
+    }
+
+    /** Deletes the trash for good. */
+    fun emptyTrash() = runBusy {
+        val entries = dao.trashed()
         var freed = 0L
         var deleted = 0
-        val decided = mutableListOf<Label>()
         entries.forEachIndexed { i, entry ->
             progress.value = Progress(R.string.progress_deleting, i, entries.size)
-            if (entry.embedding == null) return@forEachIndexed
             val file = File(entry.currentPath)
             val size = file.length()
             if (quarantine.delete(file)) {
                 freed += size
                 deleted++
-                decided += Label.userDecision(entry.originalPath, entry.embedding, junk = true)
                 dao.delete(entry.id)
             }
         }
-        labels.upsert(decided)
         selected.value = emptySet()
-        rescoreAll()
         val failed = entries.size - deleted
         message.value = str(R.string.msg_deleted, deleted, formatBytes(getApplication(), freed)) +
             if (failed > 0) ", " + str(R.string.msg_failed, failed) else ""
+    }
+
+    private fun report(@StringRes id: Int, done: Int, failed: Int) {
+        message.value = str(id, done) + if (failed > 0) ", " + str(R.string.msg_failed, failed) else ""
     }
 
     /** Досчитывает эмбеддинги перед удалением: после удаления файла метку уже не получить. */
@@ -280,6 +337,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         quarantine.protectHidden()
         hasLockedChats.value = Sources.hasLockedChatMedia()
         purgeExcluded()
+        quarantine.purgeExpiredTrash()
+        forgetVanishedFiles()
         for (entry in dao.quarantined()) {
             if (File(entry.currentPath).exists()) continue
             if (File(entry.originalPath).exists()) {
@@ -297,15 +356,31 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 dao.delete(entry.id)
             }
         }
-        rescoreAll()
     } }
+
+    /**
+     * Drops the rows of files deleted outside the app. A missing folder may just mean
+     * that the storage is unavailable, so its rows are kept (the trash is the exception:
+     * expired day folders are removed by the app itself).
+     */
+    private suspend fun forgetVanishedFiles() {
+        for (row in dao.observeRows().first()) {
+            if (row.state == ImageState.QUARANTINED) continue
+            val file = File(row.currentPath)
+            if (file.exists()) continue
+            if (row.state == ImageState.TRASHED || file.parentFile?.isDirectory == true) dao.delete(row.id)
+        }
+    }
 
     /**
      * Картинки из исключённых папок возвращаются на место и забываются
      * целиком: ни записи в базе, ни метки, ни миниатюры в кэше.
      */
     private suspend fun purgeExcluded() {
-        val excluded = dao.all().filter { Sources.isExcluded(it.originalPath, scope.value) }
+        // What the user already threw away stays in the trash: it must not come back to its folder.
+        val excluded = dao.all().filter {
+            it.state != ImageState.TRASHED && Sources.isExcluded(it.originalPath, scope.value)
+        }
         if (excluded.isEmpty()) return
         var restored = 0
         for (entry in excluded) {
@@ -340,6 +415,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun toggle(id: Long) = selected.update { if (id in it) it - id else it + id }
 
+    /** Selects the whole list, or clears the selection when everything is already selected. */
+    fun toggleAll(ids: Set<Long>) = selected.update { if (it.containsAll(ids)) emptySet() else ids }
+
+    fun clearSelection() {
+        selected.value = emptySet()
+    }
+
     fun clearMessage() {
         message.value = null
     }
@@ -360,11 +442,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     companion object {
-        const val DEFAULT_THRESHOLD = 0.8f
+        const val DEFAULT_THRESHOLD = 0.9f
         private const val REFERENCE_PHOTOS = 300
         const val UNREADABLE = -2f
         private const val BATCH = 16
-        private const val KEY_THRESHOLD = "threshold_v2"
+        private const val KEY_THRESHOLD = "threshold_v3"
     }
 }
 

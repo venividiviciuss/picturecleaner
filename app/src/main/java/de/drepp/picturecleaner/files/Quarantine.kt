@@ -4,11 +4,13 @@ import android.content.Context
 import android.media.MediaScannerConnection
 import android.os.Environment
 import java.io.File
+import java.time.LocalDate
 
 class Quarantine(private val context: Context) {
     private val pictures: File get() = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES)
     val dir: File get() = File(pictures, "PictureCleaner")
     val hiddenDir: File get() = File(pictures, ".PictureCleanerPrivate")
+    val trashDir: File get() = File(pictures, ".PictureCleanerTrash")
 
     /** Переносит файл в карантин; возвращает новый путь или null при неудаче. */
     fun moveIn(source: File): File? {
@@ -19,10 +21,23 @@ class Quarantine(private val context: Context) {
 
     fun protectHidden() {
         if (hiddenDir.isDirectory) hiddenTarget()
+        if (trashDir.isDirectory) hiddenTarget(trashDir)
     }
 
-    private fun hiddenTarget(): File? {
-        val target = hiddenDir
+    /** Moves a file to today's trash folder; null when it could not be moved. */
+    fun moveToTrash(source: File, today: LocalDate = LocalDate.now()): File? {
+        val root = hiddenTarget(trashDir) ?: return null
+        val target = File(root, Trash.folderName(today))
+        if (!target.isDirectory && !target.mkdirs()) return null
+        return move(source, freeName(target, source.name))
+    }
+
+    /** Deletes for good the trash folders older than [Trash.KEEP_DAYS]; nothing else is touched. */
+    fun purgeExpiredTrash(today: LocalDate = LocalDate.now()) {
+        Trash.expiredFolders(trashDir, today).forEach { it.deleteRecursively() }
+    }
+
+    private fun hiddenTarget(target: File = hiddenDir): File? {
         if (!target.isDirectory && !target.mkdirs()) return null
         val noMedia = File(target, ".nomedia")
         if (!noMedia.exists() && !runCatching { noMedia.createNewFile() }.getOrDefault(false)) return null
@@ -66,7 +81,7 @@ class Quarantine(private val context: Context) {
     }
 
     private fun rescan(vararg files: File) {
-        val visible = files.map { it.path }.filterNot { Sources.isPrivate(it) || it.startsWith(hiddenDir.path + "/") }
+        val visible = files.map { it.path }.filterNot { Sources.isPrivate(it) || it.startsWith(hiddenDir.path + "/") || it.startsWith(trashDir.path + "/") }
         if (visible.isNotEmpty()) MediaScannerConnection.scanFile(context, visible.toTypedArray(), null, null)
     }
 }

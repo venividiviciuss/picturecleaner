@@ -61,7 +61,7 @@ class QuarantineParityTest {
                 original.path, FloatArray(512) { if (it == 0) 1f else 0f }.toBytes(), junk = true,
             )))
 
-            vm.deleteAllQuarantined()
+            vm.trash(setOf(restoredId))
             waitUntilFinished(vm)
             assertTrue(invalid.exists())
             assertEquals(ImageState.QUARANTINED, checkNotNull(dao.findByPath(original.path)).state)

@@ -10,17 +10,33 @@ class Ranker(
     private val includeDocuments: Boolean,
     private val personal: LogisticRegression?,
     decisionCount: Int,
+    private val pretrained: LogisticRegression? = null,
 ) {
-    val personalWeight: Float =
-        if (personal == null) 0f else decisionCount / (decisionCount + PRIOR_STRENGTH)
+    /**
+     * With the pretrained head the personal model may only refine the result: it
+     * sees far fewer documents and photos, so it never gets more than half the vote.
+     */
+    val personalWeight: Float = when {
+        personal == null -> 0f
+        pretrained == null -> decisionCount / (decisionCount + PRIOR_STRENGTH)
+        else -> (decisionCount / (decisionCount + PRETRAINED_STRENGTH)).coerceAtMost(MAX_PERSONAL_WEIGHT)
+    }
 
     fun zeroShot(embedding: FloatArray): Float {
         val p = scorer.score(embedding)
         return (p["generated"] ?: 0f) + if (includeDocuments) p["document"] ?: 0f else 0f
     }
 
+    /** Score before any user decision: pretrained head if available, zero-shot otherwise. */
+    fun prior(embedding: FloatArray): Float {
+        val head = pretrained ?: return zeroShot(embedding)
+        val greeting = head.predict(embedding)
+        if (!includeDocuments) return greeting
+        return (greeting + (scorer.score(embedding)["document"] ?: 0f)).coerceAtMost(1f)
+    }
+
     fun score(embedding: FloatArray): Float {
-        val prior = zeroShot(embedding)
+        val prior = prior(embedding)
         val model = personal ?: return prior
         return personalWeight * model.predict(embedding) + (1 - personalWeight) * prior
     }
@@ -28,11 +44,14 @@ class Ranker(
     companion object {
         const val MIN_PER_CLASS = 10
         private const val PRIOR_STRENGTH = 100f
+        private const val PRETRAINED_STRENGTH = 400f
+        private const val MAX_PERSONAL_WEIGHT = 0.5f
 
         fun build(
             scorer: ClipScorer,
             includeDocuments: Boolean,
             samples: List<TrainingSample>,
+            pretrained: LogisticRegression? = null,
         ): Ranker {
             val userJunk = samples.count { it.isUserDecision && it.junk }
             val userKeep = samples.count { it.isUserDecision && !it.junk }
@@ -43,7 +62,7 @@ class Ranker(
             } else {
                 null
             }
-            return Ranker(scorer, includeDocuments, model, decisionCount)
+            return Ranker(scorer, includeDocuments, model, decisionCount, pretrained)
         }
     }
 }

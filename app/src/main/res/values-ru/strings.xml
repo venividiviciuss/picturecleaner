@@ -3,20 +3,16 @@
     <string name="share_label">В мусор (Чистка)</string>
 
     <string name="tab_search">Поиск</string>
-    <string name="tab_quarantine">Карантин (%1$d)</string>
 
     <string name="progress_of">%1$s: %2$d из %3$d</string>
     <string name="progress_preparing">Подготовка…</string>
     <string name="progress_checking">Проверка</string>
     <string name="progress_reference">Образцы фото с камеры</string>
-    <string name="progress_moving">Перенос в карантин</string>
     <string name="progress_restoring">Возврат</string>
     <string name="progress_deleting">Удаление</string>
     <string name="progress_preparing_delete">Подготовка к удалению</string>
 
     <string name="scan_folders">Папки: WhatsApp и WhatsApp Business (картинки, видео, GIF), Viber, Telegram, ChatGPT</string>
-    <string name="scan_checked">Проверено файлов: %1$d</string>
-    <string name="scan_kept">Оставлено после просмотра: %1$d</string>
     <string name="scan_missing_embeddings">Нужно проверить файлов новой моделью: %1$d. Нажми «Проверить», чтобы продолжить.</string>
     <string name="scan_failed_embeddings">Не удалось проверить файлов: %1$d. Убедись, что они доступны, и нажми «Проверить» ещё раз.</string>
     <string name="scan_button">Проверить</string>
@@ -24,22 +20,15 @@
     <string name="scan_private_switch">Проверять закрытые чаты</string>
     <string name="scan_sent_switch">Проверять отправленное мной в WhatsApp</string>
     <string name="scan_private_hint">Файлы из закрытых чатов уходят в скрытый карантин и в Галерее не появляются.</string>
-    <string name="model_untrained">Модель пока не обучена: учится на том, что ты удаляешь и возвращаешь.</string>
-    <string name="model_stats">Обучение: удалено %1$d, оставлено %2$d, образцов с камеры %3$d. Вес обученной модели: %4$d%%</string>
+    <string name="model_untrained">Встроенный фильтр включён. Приложение учится и на твоих решениях.</string>
+    <string name="model_stats">Твои решения: удалено %1$d, оставлено %2$d, образцов с камеры %3$d. Вес твоих решений: %4$d%%</string>
     <string name="model_needs_more">(нужно хотя бы по 10 каждого вида)</string>
-    <string name="scan_threshold">Порог: %1$.2f — чем выше, тем меньше настоящих фото попадёт в карантин</string>
-    <string name="scan_candidates">Кандидатов: %1$d (%2$s)</string>
-    <string name="scan_move_button">Перенести в карантин: %1$d</string>
-    <string name="scan_quarantine_hint">Карантин — альбом Pictures/PictureCleaner. Там можно вернуть лишнее, а остальное удалить разом.</string>
+    <string name="scan_threshold">Нужная уверенность для удаления: %1$.2f. Чем выше, тем больше сомнительных</string>
 
-    <string name="quarantine_header">Файлов: %1$d, %2$s</string>
-    <string name="quarantine_hint">Сверху — самые сомнительные. Тап — отметить для возврата, долгое нажатие — посмотреть.</string>
-    <string name="quarantine_restore">Вернуть (%1$d)</string>
-    <string name="quarantine_delete_all">Удалить все</string>
     <string name="preview_close">Закрыть</string>
     <string name="preview_restore">Вернуть на место</string>
-    <string name="delete_title">Удалить файлы: %1$d?</string>
-    <string name="delete_text">Освободится %1$s. Файлы удаляются насовсем, без корзины.</string>
+    <string name="delete_title">Удалить навсегда файлы: %1$d?</string>
+    <string name="delete_text">Освободится %1$s. Восстановить файлы будет нельзя.</string>
     <string name="delete_confirm">Удалить</string>
     <string name="cancel">Отмена</string>
 
@@ -67,4 +56,44 @@
     <string name="share_too_many">Можно отправить не более %1$d файлов за раз</string>
     <string name="share_invalid">неподдерживаемых или нечитаемых: %1$d</string>
     <string name="share_excluded">пропущено из закрытых/отправленных: %1$d</string>
+
+    <string name="tab_discard">На удаление (%1$d)</string>
+    <string name="tab_doubtful">Сомнительные (%1$d)</string>
+    <string name="tab_keep">Оставить (%1$d)</string>
+    <string name="tab_trash">Корзина (%1$d)</string>
+    <string name="progress_trashing">Перемещение в корзину</string>
+    <string name="scan_result">Результат</string>
+    <string name="scan_group_discard">На удаление: %1$d (%2$s)</string>
+    <string name="scan_group_doubtful">Сомнительные: %1$d (%2$s)</string>
+    <string name="scan_group_keep">Оставить: %1$d (%2$s)</string>
+    <string name="scan_review_hint">Ничего не перемещено. Проверь три группы, затем отправь «На удаление» в корзину.</string>
+    <string name="documents_title">Считать документы мусором?</string>
+    <string name="documents_text">Счета, чеки, удостоверения и скриншоты чатов тоже попадут в «На удаление».</string>
+    <string name="private_title">Включить закрытые чаты?</string>
+    <string name="private_text">Картинки из закрытых чатов увидит любой, кто откроет это приложение.</string>
+    <string name="enable">Включить</string>
+    <string name="list_header">Файлов: %1$d, %2$s</string>
+    <string name="select_all">Выбрать все</string>
+    <string name="select_none">Снять выделение</string>
+    <string name="review_discard_hint">Сначала наименее уверенные. Отметь то, что нужно оставить; долгое нажатие — посмотреть. Файлы пока на своих местах.</string>
+    <string name="review_doubtful_hint">Здесь приложение не уверено. Отметь и выбери группу; долгое нажатие — решать по одной.</string>
+    <string name="review_keep_hint">Сначала самые подозрительные. Если найдёшь мусор, отметь его и перенеси в «На удаление».</string>
+    <string name="review_to_discard">На удаление (%1$d)</string>
+    <string name="review_to_keep">Оставить (%1$d)</string>
+    <string name="review_trash_all">В корзину: %1$d</string>
+    <string name="preview_discard">Удалить</string>
+    <string name="preview_keep">Оставить</string>
+    <string name="preview_previous">‹ Назад</string>
+    <string name="preview_next">Далее ›</string>
+    <string name="preview_position">%1$d из %2$d</string>
+    <string name="trash_title">Переместить в корзину файлы: %1$d?</string>
+    <string name="trash_text">Их можно вернуть в течение 30 дней. В чатах WhatsApp эти картинки больше не откроются.</string>
+    <string name="trash_confirm">В корзину</string>
+    <string name="trash_hint">Файлы хранятся 30 дней и занимают место. Более старые удаляются при открытии приложения.</string>
+    <string name="trash_restore">Вернуть (%1$d)</string>
+    <string name="trash_restore_all">Вернуть все</string>
+    <string name="trash_empty">Очистить корзину</string>
+    <string name="trash_undo_title">Вернуть все файлы: %1$d?</string>
+    <string name="trash_undo_text">Они вернутся в свои папки и будут распределены заново. Приложение на этом не учится.</string>
+    <string name="msg_trashed">Перемещено в корзину: %1$d</string>
 </resources>

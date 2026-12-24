@@ -3,20 +3,16 @@
     <string name="share_label">Sposta nel cestino (Pulizia immagini)</string>
 
     <string name="tab_search">Scansione</string>
-    <string name="tab_quarantine">Quarantena (%1$d)</string>
 
     <string name="progress_of">%1$s: %2$d di %3$d</string>
     <string name="progress_preparing">Preparazione…</string>
     <string name="progress_checking">Controllo</string>
     <string name="progress_reference">Foto campione della fotocamera</string>
-    <string name="progress_moving">Spostamento in quarantena</string>
     <string name="progress_restoring">Ripristino</string>
     <string name="progress_deleting">Eliminazione</string>
     <string name="progress_preparing_delete">Preparazione all’eliminazione</string>
 
     <string name="scan_folders">Cartelle: WhatsApp e WhatsApp Business (immagini, video, GIF), Viber, Telegram, ChatGPT</string>
-    <string name="scan_checked">File controllati: %1$d</string>
-    <string name="scan_kept">Mantenuti dopo la revisione: %1$d</string>
     <string name="scan_missing_embeddings">%1$d file devono essere controllati con il modello attuale. Tocca «Controlla file» per continuare.</string>
     <string name="scan_failed_embeddings">Impossibile controllare %1$d file. Verifica che siano disponibili e tocca «Controlla file» per riprovare.</string>
     <string name="scan_button">Controlla file</string>
@@ -24,22 +20,15 @@
     <string name="scan_private_switch">Includi le chat bloccate</string>
     <string name="scan_sent_switch">Includi i contenuti che ho inviato su WhatsApp</string>
     <string name="scan_private_hint">I file delle chat bloccate vengono spostati in una quarantena nascosta e non appaiono nella Galleria.</string>
-    <string name="model_untrained">Il modello non è ancora addestrato: impara da ciò che elimini e ripristini.</string>
-    <string name="model_stats">Addestramento: eliminati %1$d, mantenuti %2$d, campioni della fotocamera %3$d. Peso del modello addestrato: %4$d%%</string>
+    <string name="model_untrained">Il filtro integrato è attivo. L’app impara anche dalle tue scelte.</string>
+    <string name="model_stats">Imparato da te: scartati %1$d, tenuti %2$d, campioni della fotocamera %3$d. Peso delle tue scelte: %4$d%%</string>
     <string name="model_needs_more">(ne servono almeno 10 per ciascuna categoria)</string>
-    <string name="scan_threshold">Soglia: %1$.2f. Più è alta, meno foto reali finiscono in quarantena</string>
-    <string name="scan_candidates">Elementi da rivedere: %1$d (%2$s)</string>
-    <string name="scan_move_button">Sposta %1$d in quarantena</string>
-    <string name="scan_quarantine_hint">La quarantena è l’album Pictures/PictureCleaner. Da lì puoi ripristinare ciò che vuoi tenere ed eliminare tutto il resto in una volta.</string>
+    <string name="scan_threshold">Sicurezza richiesta per scartare: %1$.2f. Più è alta, più file finiscono tra i dubbi</string>
 
-    <string name="quarantine_header">%1$d file, %2$s</string>
-    <string name="quarantine_hint">Prima gli elementi più sospetti. Tocca per selezionare quelli da ripristinare; tieni premuto per visualizzarli.</string>
-    <string name="quarantine_restore">Ripristina (%1$d)</string>
-    <string name="quarantine_delete_all">Elimina tutto</string>
     <string name="preview_close">Chiudi</string>
     <string name="preview_restore">Ripristina</string>
-    <string name="delete_title">Eliminare %1$d file?</string>
-    <string name="delete_text">Libererai %1$s. I file verranno eliminati definitivamente, senza cestino.</string>
+    <string name="delete_title">Eliminare per sempre %1$d file?</string>
+    <string name="delete_text">Libererai %1$s. I file non si potranno più recuperare.</string>
     <string name="delete_confirm">Elimina</string>
     <string name="cancel">Annulla</string>
 
@@ -67,4 +56,44 @@
     <string name="share_too_many">Puoi condividere al massimo %1$d file alla volta</string>
     <string name="share_invalid">non supportati o non leggibili: %1$d</string>
     <string name="share_excluded">saltati perché provengono da chat bloccate o dai contenuti inviati: %1$d</string>
+
+    <string name="tab_discard">Da scartare (%1$d)</string>
+    <string name="tab_doubtful">Dubbie (%1$d)</string>
+    <string name="tab_keep">Da tenere (%1$d)</string>
+    <string name="tab_trash">Cestino (%1$d)</string>
+    <string name="progress_trashing">Spostamento nel cestino</string>
+    <string name="scan_result">Risultato</string>
+    <string name="scan_group_discard">Da scartare: %1$d (%2$s)</string>
+    <string name="scan_group_doubtful">Dubbie: %1$d (%2$s)</string>
+    <string name="scan_group_keep">Da tenere: %1$d (%2$s)</string>
+    <string name="scan_review_hint">Nessun file è stato spostato. Controlla i tre gruppi, poi manda nel cestino quelli «Da scartare».</string>
+    <string name="documents_title">Considerare spazzatura anche i documenti?</string>
+    <string name="documents_text">Anche bollette, scontrini, documenti d’identità e schermate di chat finiranno tra quelli «Da scartare».</string>
+    <string name="private_title">Includere le chat bloccate?</string>
+    <string name="private_text">Le immagini delle chat bloccate saranno visibili in questa app a chiunque la apra.</string>
+    <string name="enable">Attiva</string>
+    <string name="list_header">%1$d file, %2$s</string>
+    <string name="select_all">Seleziona tutto</string>
+    <string name="select_none">Deseleziona</string>
+    <string name="review_discard_hint">Prima quelli meno sicuri. Tocca per selezionare quelli da tenere, tieni premuto per vederli a schermo intero. I file sono ancora al loro posto.</string>
+    <string name="review_doubtful_hint">Su queste l’app non è sicura. Selezionale e scegli dove vanno; tieni premuto per deciderle una alla volta.</string>
+    <string name="review_keep_hint">Prima le più sospette. Se trovi spazzatura, selezionala e spostala tra quelle «Da scartare».</string>
+    <string name="review_to_discard">Da scartare (%1$d)</string>
+    <string name="review_to_keep">Da tenere (%1$d)</string>
+    <string name="review_trash_all">Sposta %1$d nel cestino</string>
+    <string name="preview_discard">Scarta</string>
+    <string name="preview_keep">Tieni</string>
+    <string name="preview_previous">‹ Precedente</string>
+    <string name="preview_next">Successiva ›</string>
+    <string name="preview_position">%1$d di %2$d</string>
+    <string name="trash_title">Spostare %1$d file nel cestino?</string>
+    <string name="trash_text">Potrai recuperarli per 30 giorni. Nelle chat di WhatsApp queste immagini non si apriranno più.</string>
+    <string name="trash_confirm">Sposta nel cestino</string>
+    <string name="trash_hint">I file restano qui per 30 giorni e continuano a occupare spazio. Quelli più vecchi vengono eliminati quando apri l’app.</string>
+    <string name="trash_restore">Ripristina (%1$d)</string>
+    <string name="trash_restore_all">Ripristina tutto</string>
+    <string name="trash_empty">Svuota cestino</string>
+    <string name="trash_undo_title">Ripristinare tutti i %1$d file?</string>
+    <string name="trash_undo_text">Tornano nelle loro cartelle e verranno divisi di nuovo. L’app non impara nulla da questa operazione.</string>
+    <string name="msg_trashed">Spostati nel cestino: %1$d</string>
 </resources>
